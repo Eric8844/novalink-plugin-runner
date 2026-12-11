@@ -1,0 +1,11 @@
+[plugin]
+id = "eric8844.runner"
+name = "奔跑吧，角色"
+version = "1.0.0"
+author = "Eric8844"
+description = "让主页上的方块小人一直跑起来：手脚摆动、身体前倾、影子跟着节奏呼吸；设置 → 外观里可以开合与调快慢。"
+
+[extensions]
+hooks = ["app.startup", "app.routeChanged"]
+ui = ["settings.afterLook"]
+services = []
