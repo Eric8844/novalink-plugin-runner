@@ -1,0 +1,201 @@
+/* 奔跑吧，角色 —— 让主页的方块小人一直跑。
+   只动 .avatar-stage 里的六个部件，不碰布局、不碰贴图。 */
+
+.avatar-stage[data-nl-runner="on"] .part {
+  backface-visibility: visible;
+}
+
+.avatar-stage[data-nl-runner="on"] .part-legR,
+.avatar-stage[data-nl-runner="on"] .part-legL {
+  transform-origin: 50% 0;
+  animation: nlRunnerLeg var(--nl-runner-step, 0.62s) linear infinite;
+}
+
+.avatar-stage[data-nl-runner="on"] .part-legL {
+  animation-delay: calc(var(--nl-runner-step, 0.62s) * -0.5);
+}
+
+.avatar-stage[data-nl-runner="on"] .part-armR,
+.avatar-stage[data-nl-runner="on"] .part-armL {
+  transform-origin: 50% 0;
+  animation: nlRunnerArm var(--nl-runner-step, 0.62s) linear infinite;
+}
+
+/* 手脚交错：右臂跟着左腿走 */
+.avatar-stage[data-nl-runner="on"] .part-armR {
+  animation-delay: calc(var(--nl-runner-step, 0.62s) * -0.5);
+}
+
+.avatar-stage[data-nl-runner="on"] .part-body {
+  transform-origin: 50% 100%;
+  animation: nlRunnerBody var(--nl-runner-step, 0.62s) ease-in-out infinite;
+}
+
+.avatar-stage[data-nl-runner="on"] .part-head {
+  transform-origin: 50% 100%;
+  animation: nlRunnerHead var(--nl-runner-step, 0.62s) ease-in-out infinite;
+}
+
+/* 影子跟着步子一收一放，看起来才像在动 */
+[data-avatar]:has(.avatar-stage[data-nl-runner="on"]) .avatar-floor {
+  animation: nlRunnerFloor var(--nl-runner-step, 0.62s) ease-in-out infinite;
+}
+
+@keyframes nlRunnerLeg {
+  0% {
+    transform: rotateX(32deg);
+  }
+  50% {
+    transform: rotateX(-32deg);
+  }
+  100% {
+    transform: rotateX(32deg);
+  }
+}
+
+@keyframes nlRunnerArm {
+  0% {
+    transform: rotateX(-42deg);
+  }
+  50% {
+    transform: rotateX(36deg);
+  }
+  100% {
+    transform: rotateX(-42deg);
+  }
+}
+
+@keyframes nlRunnerBody {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(7deg);
+  }
+  25% {
+    transform: translateY(-3px) rotateX(9deg);
+  }
+  50% {
+    transform: translateY(0) rotateX(7deg);
+  }
+  75% {
+    transform: translateY(-3px) rotateX(9deg);
+  }
+}
+
+@keyframes nlRunnerHead {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(-4deg);
+  }
+  50% {
+    transform: translateY(-2px) rotateX(-2deg);
+  }
+}
+
+@keyframes nlRunnerFloor {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(0.86);
+    opacity: 0.72;
+  }
+}
+
+/* 设置里的那张卡：跟启动器自己的行一样朴素，不抢戏 */
+.nl-runner-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 14px);
+  background: var(--surface);
+}
+
+.nl-runner-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nl-runner-head b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.nl-runner-head span {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.nl-runner-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nl-runner-label {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.nl-runner-switch {
+  min-width: 52px;
+  height: 26px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+}
+
+.nl-runner-switch.is-on {
+  border-color: transparent;
+  background: var(--accent);
+  color: #fff;
+}
+
+.nl-runner-speeds {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.nl-runner-chip {
+  height: 26px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+}
+
+.nl-runner-chip:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.nl-runner-chip.is-on {
+  border-color: transparent;
+  background: var(--surface-3, var(--surface-2));
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-stage[data-nl-runner="on"] .part,
+  [data-avatar]:has(.avatar-stage[data-nl-runner="on"]) .avatar-floor {
+    animation: none !important;
+  }
+}
