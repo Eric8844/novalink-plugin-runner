@@ -14,12 +14,15 @@ let state = { on: true, speed: "normal" };
 let watcher = null;
 /** @type {number} */
 let pending = 0;
+/** @type {PluginHost | null} */
+let hostRef = null;
 
 /**
  * @param {PluginHost} host
  * @returns {Promise<PluginApi>}
  */
 export async function init(host) {
+  hostRef = host;
   state = load();
   host.log(`奔跑吧，角色：${state.on ? "开" : "关"} · ${state.speed}`);
 
@@ -73,6 +76,7 @@ function apply() {
     stage.dataset.nlRunner = state.on ? "on" : "off";
     stage.style.setProperty("--nl-runner-step", `${step}s`);
   }
+  if (hostRef) mountCard(hostRef);
   syncCard();
 }
 
