@@ -1,10 +1,18 @@
-/* 奔跑吧，角色 —— 让主页的方块小人一直跑。
-   只动 .avatar-stage 里的六个部件，不碰布局、不碰贴图。 */
+/* 奔跑吧，角色 1.1 —— 让主页的方块小人跑起来。
+   只动 .avatar-stage 里的六个部件，不碰布局、不碰贴图。
+   两种跑法：
+   · 游戏内跑法（data-nl-runner-style="default"）：只有四肢前后摆，身体和头不动；
+   · 生动奔跑（="vivid"）：四肢之外，身体前倾起伏、头轻轻点、影子跟着呼吸。 */
+
+.avatar-stage[data-nl-runner="on"] {
+  --nl-runner-step: 0.62s;
+}
 
 .avatar-stage[data-nl-runner="on"] .part {
   backface-visibility: visible;
 }
 
+/* —— 四肢：两种跑法共用 —— */
 .avatar-stage[data-nl-runner="on"] .part-legR,
 .avatar-stage[data-nl-runner="on"] .part-legL {
   transform-origin: 50% 0;
@@ -26,18 +34,19 @@
   animation-delay: calc(var(--nl-runner-step, 0.62s) * -0.5);
 }
 
-.avatar-stage[data-nl-runner="on"] .part-body {
+/* —— 生动奔跑才有的那部分 —— */
+.avatar-stage[data-nl-runner="on"][data-nl-runner-style="vivid"] .part-body {
   transform-origin: 50% 100%;
   animation: nlRunnerBody var(--nl-runner-step, 0.62s) ease-in-out infinite;
 }
 
-.avatar-stage[data-nl-runner="on"] .part-head {
+.avatar-stage[data-nl-runner="on"][data-nl-runner-style="vivid"] .part-head {
   transform-origin: 50% 100%;
   animation: nlRunnerHead var(--nl-runner-step, 0.62s) ease-in-out infinite;
 }
 
 /* 影子跟着步子一收一放，看起来才像在动 */
-[data-avatar]:has(.avatar-stage[data-nl-runner="on"]) .avatar-floor {
+[data-avatar]:has(.avatar-stage[data-nl-runner="on"][data-nl-runner-style="vivid"]) .avatar-floor {
   animation: nlRunnerFloor var(--nl-runner-step, 0.62s) ease-in-out infinite;
 }
 
@@ -103,52 +112,46 @@
   }
 }
 
-/* 设置里的那张卡：跟启动器自己的行一样朴素，不抢戏 */
-.nl-runner-card {
+/* ------------------------- 设置 → 奔跑 这一栏 ------------------------- */
+
+.nl-runner-section {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 14px;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md, 14px);
-  background: var(--surface);
-}
-
-.nl-runner-head {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.nl-runner-head b {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.nl-runner-head span {
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--ink-3);
+  gap: 16px;
+  padding: 4px 0 2px;
 }
 
 .nl-runner-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
-.nl-runner-label {
-  font-size: 12.5px;
-  color: var(--ink-2);
+.nl-runner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.nl-runner-text b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.nl-runner-text span {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-3);
 }
 
 .nl-runner-switch {
   min-width: 52px;
-  height: 26px;
-  padding: 0 12px;
+  height: 28px;
+  padding: 0 13px;
   border: 1px solid var(--line-strong, var(--line));
   border-radius: 999px;
   background: var(--surface-2);
@@ -162,6 +165,87 @@
   border-color: transparent;
   background: var(--accent);
   color: #fff;
+}
+
+/* 两张跑法卡：选中那张描边加粗、右下角一个对勾 */
+.nl-runner-styles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  transition: opacity 0.24s ease;
+}
+
+.nl-runner-style {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 15px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 14px);
+  background: var(--surface);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.24s ease, background 0.24s ease, transform 0.24s ease;
+}
+
+.nl-runner-style:hover {
+  border-color: var(--line-strong, var(--line));
+  background: var(--surface-2);
+}
+
+.nl-runner-style b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.nl-runner-style span {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.nl-runner-style.is-on {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+
+.nl-runner-mark {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong, var(--line));
+  background: var(--surface-2);
+  opacity: 0;
+  transition: opacity 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+}
+
+.nl-runner-style.is-on .nl-runner-mark {
+  opacity: 1;
+  border-color: transparent;
+  background: var(--accent);
+}
+
+.nl-runner-style.is-on .nl-runner-mark::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 3.5px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(42deg);
+}
+
+.nl-runner-label {
+  font-size: 12.5px;
+  color: var(--ink-2);
 }
 
 .nl-runner-speeds {
@@ -191,6 +275,13 @@
   border-color: transparent;
   background: var(--surface-3, var(--surface-2));
   color: var(--ink);
+}
+
+/* 关掉奔跑时，跑法与步频留着但点不动，一眼知道为什么 */
+.nl-runner-section[data-nl-runner-off="1"] .nl-runner-styles,
+.nl-runner-section[data-nl-runner-off="1"] .nl-runner-row:last-child {
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
