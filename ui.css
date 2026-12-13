@@ -114,11 +114,14 @@
 
 /* ------------------------- 设置 → 奔跑 这一栏 ------------------------- */
 
+/* 宿主只给了分区卡片的外框（.set-card），正文框 .plug-set-body 不带内边距，
+   所以这一栏自己留出 16px 的边距，跟内置分区的行对齐；不这样写，开关和卡片会贴到卡片边框上。 */
 .nl-runner-section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 4px 0 2px;
+  gap: 15px;
+  padding: 15px 16px 16px;
+  box-sizing: border-box;
 }
 
 .nl-runner-row {
